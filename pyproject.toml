@@ -1,0 +1,62 @@
+
+[project]
+name = "dice-logic"
+version = "1.0.0"
+description = "A reusable Python library for dice rolling, validation, and statistical analysis."
+authors = [
+    {name = "Arno J. vn Boxcel", email = "appcreator@fastmail.com"}
+]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+
+keywords = [
+    "dice",
+    "dice-rolling",
+    "randomization",
+    "statistics"
+]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/the-app-creator/dice_logic"
+Repository = "https://github.com/the-app-creator/dice_logic"
+Issues = "https://github.com/the-app-creator/dice_logic/issues"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dice_logic"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "build>=1.2",
+    "twine>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["dice_logic"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 1
+fail_under = 98
