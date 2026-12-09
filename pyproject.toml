@@ -47,6 +47,7 @@ dev = [
     "pytest-cov>=6.0",
     "build>=1.2",
     "twine>=6.0",
+    "ruff>=0.14",
 ]
 
 [tool.pytest.ini_options]
@@ -60,3 +61,10 @@ source = ["dice_logic"]
 show_missing = true
 precision = 1
 fail_under = 98
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
