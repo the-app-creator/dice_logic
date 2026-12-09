@@ -1,16 +1,15 @@
-
 import pytest
-
 from constants import DICE_CASES
+
 from dice_logic.face_generation import (
-    get_die_faces,
-    _is_prime,
     _is_composite,
+    _is_prime,
+    get_die_faces,
 )
 from dice_logic.types import DiceType
 
 
-@pytest.mark.parametrize("dice_type, expected", DICE_CASES )
+@pytest.mark.parametrize("dice_type, expected", DICE_CASES)
 def test_get_die_faces(dice_type, expected):
     assert get_die_faces(4, dice_type) == expected
 
@@ -53,33 +52,23 @@ def test_get_die_faces_rejects_invalid_type_argument(dice_type):
 
 
 def test_get_die_faces_prime_larger_set():
-    assert get_die_faces(6, DiceType.PRIME) == [
-        2, 3, 5, 7, 11, 13
-    ]
+    assert get_die_faces(6, DiceType.PRIME) == [2, 3, 5, 7, 11, 13]
 
 
 def test_get_die_faces_power_larger_set():
-    assert get_die_faces(6, DiceType.POWER_2) == [
-        1, 2, 4, 8, 16, 32
-    ]
+    assert get_die_faces(6, DiceType.POWER_2) == [1, 2, 4, 8, 16, 32]
 
 
 def test_get_die_faces_fibonacci_larger_set():
-    assert get_die_faces(6, DiceType.FIBONACCI) == [
-        1, 2, 3, 5, 8, 13
-    ]
+    assert get_die_faces(6, DiceType.FIBONACCI) == [1, 2, 3, 5, 8, 13]
 
 
 def test_get_die_faces_cube_larger_set():
-    assert get_die_faces(6, DiceType.CUBE) == [
-        1, 8, 27, 64, 125, 216
-    ]
+    assert get_die_faces(6, DiceType.CUBE) == [1, 8, 27, 64, 125, 216]
 
 
 def test_get_die_faces_composite_larger_set():
-    assert get_die_faces(6, DiceType.COMPOSITE) == [
-        4, 6, 8, 9, 10, 12
-    ]
+    assert get_die_faces(6, DiceType.COMPOSITE) == [4, 6, 8, 9, 10, 12]
 
 
 def test_all_dice_types_are_covered():
@@ -98,4 +87,3 @@ def test_is_prime_rejects_numbers_below_two():
 
 def test_is_composite_rejects_numbers_below_four():
     assert _is_composite(3) is False
-

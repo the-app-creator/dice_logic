@@ -1,9 +1,8 @@
-
 """Public API for dice_logic."""
 
 from .core import (
-    throw_die,
     throw_dice,
+    throw_die,
     throw_set,
 )
 from .dice_statistics import build_dice_set

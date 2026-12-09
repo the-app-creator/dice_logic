@@ -1,4 +1,3 @@
-
 """Statistical analysis of dice rolls."""
 
 from math import floor

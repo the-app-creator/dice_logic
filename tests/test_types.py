@@ -46,5 +46,6 @@ def test_dice_set_fields():
         "fractional_median": bool,
     }
 
+
 def test_dice_set_is_total():
     assert DiceSet.__total__ is True

@@ -1,13 +1,12 @@
-
 """Input validation helpers."""
 
 from .constants import (
-    MIN_DICE_QUANTITY,
-    MAX_DICE_QUANTITY,
     DICE_QUANTITY_MESSAGE,
-    MIN_DICE_SIDES,
-    MAX_DICE_SIDES,
     DICE_SIDES_MESSAGE,
+    MAX_DICE_QUANTITY,
+    MAX_DICE_SIDES,
+    MIN_DICE_QUANTITY,
+    MIN_DICE_SIDES,
 )
 from .types import DiceType
 
@@ -39,16 +38,12 @@ def validate_dice_type(dice_type: DiceType | str) -> None:
         return
 
     if type(dice_type) is not str:
-        raise TypeError(
-            "dice_type must be a DiceType or string"
-        )
+        raise TypeError("dice_type must be a DiceType or string")
 
     try:
         DiceType(dice_type)
     except ValueError:
-        raise ValueError(
-            f"Unsupported dice type: {dice_type}"
-        ) from None
+        raise ValueError(f"Unsupported dice type: {dice_type}") from None
 
 
 def validate_roll_values(rolls: list[int]) -> None:
@@ -74,8 +69,6 @@ def validate_rolls(
         raise TypeError("rolls must be a list")
 
     if quantity != len(rolls):
-        raise ValueError(
-            "quantity must match the number of rolls"
-        )
+        raise ValueError("quantity must match the number of rolls")
 
     validate_roll_values(rolls)

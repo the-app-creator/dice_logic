@@ -536,9 +536,9 @@ from dice_logic import DiceType, throw_dice
 
 @app.get("/roll_special_dice/")
 def roll_special_dice(
-        quantity: int = 5,
-        sides: int = 6,
-        dice_type: DiceType = DiceType.PRIME,
+    quantity: int = 5,
+    sides: int = 6,
+    dice_type: DiceType = DiceType.PRIME,
 ):
     return {
         "rolls": throw_dice(
@@ -626,12 +626,12 @@ Boolean values (`True` and `False`) are not accepted as integers.
 Examples:
 
 ```python
-throw_die(1)                   # ValueError
-throw_die(6.5)                 # TypeError
-throw_dice(0)                 # ValueError
-throw_dice(2.5)               # TypeError
-throw_die(6, "unknown")        # ValueError
-throw_die(6, True)             # TypeError
+throw_die(1)  # ValueError
+throw_die(6.5)  # TypeError
+throw_dice(0)  # ValueError
+throw_dice(2.5)  # TypeError
+throw_die(6, "unknown")  # ValueError
+throw_die(6, True)  # TypeError
 ```
 
 **Note:** `gen_dice()` is a lazy generator. Its input validation takes place when iteration begins rather than when the generator is created.

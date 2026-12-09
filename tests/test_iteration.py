@@ -1,12 +1,12 @@
-import pytest
-
 from collections.abc import Iterator
 
+import pytest
 from constants import DICE_CASES
+
 from dice_logic.iteration import gen_dice
 
-
 # region <gen_dice tests>
+
 
 def test_gen_dice_validation_is_lazy():
     generator = gen_dice(quantity=0)
@@ -45,7 +45,7 @@ def test_gen_dice_rejects_invalid_sides():
         list(gen_dice(5, 1))
 
 
-@pytest.mark.parametrize( "dice_type, expected_faces", DICE_CASES)
+@pytest.mark.parametrize("dice_type, expected_faces", DICE_CASES)
 def test_gen_dice_returns_valid_faces(dice_type, expected_faces):
     rolls = list(gen_dice(20, 4, dice_type))
 
@@ -62,5 +62,6 @@ def test_gen_dice_accepts_string_dice_type():
 def test_gen_dice_rejects_invalid_dice_type():
     with pytest.raises(ValueError, match="Unsupported dice type"):
         list(gen_dice(5, 6, "unknown"))
+
 
 # endregion

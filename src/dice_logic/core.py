@@ -7,8 +7,8 @@ from .face_generation import get_die_faces
 from .iteration import gen_dice
 from .types import DiceSet, DiceType
 
+# region Dices: <Base Dice Logic>
 
-#region Dices: <Base Dice Logic>
 
 def throw_die(
     sides: int = 6,
@@ -45,5 +45,6 @@ def throw_set(
         sides,
         rolls,
     )
+
 
 # endregion
