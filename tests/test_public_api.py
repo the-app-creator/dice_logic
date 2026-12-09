@@ -1,4 +1,3 @@
-
 def test_public_api_exports():
     import dice_logic
 
@@ -15,3 +14,6 @@ def test_public_api_exports():
         "validate_sides",
     }
 
+    actual = set(dir(dice_logic))
+
+    assert expected.issubset(actual)

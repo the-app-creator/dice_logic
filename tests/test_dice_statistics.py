@@ -1,10 +1,9 @@
-
 import pytest
 
 from dice_logic.dice_statistics import build_dice_set
 
-
 # region <build_dice_set: basic statistics>
+
 
 def test_build_dice_set_returns_expected_data():
     rolls = [2, 3, 4, 5, 6]
@@ -41,6 +40,7 @@ def test_build_dice_set_calculates_average_with_remainder():
 
 # region <build_dice_set: median>
 
+
 def test_build_dice_set_calculates_odd_median():
     result = build_dice_set(3, 6, [2, 4, 6])
 
@@ -72,10 +72,12 @@ def test_build_dice_set_calculates_even_repeated_median():
     assert result["int_median"] == 3
     assert result["fractional_median"] is False
 
+
 # endregion
 
 
 # region <build_dice_set: roll data>
+
 
 def test_build_dice_set_preserves_roll_order():
     rolls = [6, 1, 4, 2]
@@ -112,10 +114,12 @@ def test_build_dice_set_does_not_modify_original_rolls():
 
     assert rolls == original
 
+
 # endregion
 
 
 # region <build_dice_set: validation>
+
 
 @pytest.mark.parametrize("sides", [1, 121])
 def test_build_dice_set_rejects_invalid_sides(sides):

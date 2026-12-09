@@ -1,14 +1,14 @@
 import pytest
-
 from constants import DICE_CASES
+
 from dice_logic.core import (
-    throw_die,
     throw_dice,
+    throw_die,
     throw_set,
 )
 
-
 # region <throw_die tests>
+
 
 def test_throw_die_minimum_sides():
     result = throw_die(2)
@@ -34,7 +34,10 @@ def test_throw_die_rejects_non_integer_sides(sides):
         throw_die(sides)
 
 
-@pytest.mark.parametrize("dice_type",  ["unknown", "", "ODD"], )
+@pytest.mark.parametrize(
+    "dice_type",
+    ["unknown", "", "ODD"],
+)
 def test_throw_die_rejects_invalid_dice_type(dice_type):
     with pytest.raises(ValueError):
         throw_die(6, dice_type)
@@ -48,10 +51,12 @@ def test_throw_die_rejects_invalid_dice_type_argument(dice_type):
     with pytest.raises(TypeError):
         throw_die(6, dice_type)
 
+
 # endregion
 
 
 # region <throw_dice tests>
+
 
 def test_throw_dice_returns_list():
     rolls = throw_dice(5, 6)
@@ -87,10 +92,12 @@ def test_throw_dice_rejects_non_integer_sides(sides):
     with pytest.raises(TypeError):
         throw_dice(5, sides)
 
+
 # endregion
 
 
 # region <throw_set tests>
+
 
 def test_throw_set_returns_expected_data():
     result = throw_set(5, 6)
@@ -144,7 +151,7 @@ def test_throw_set_rejects_invalid_dice_type_argument(dice_type):
         throw_set(5, 6, dice_type)
 
 
-@pytest.mark.parametrize( "dice_type, expected_faces", DICE_CASES)
+@pytest.mark.parametrize("dice_type, expected_faces", DICE_CASES)
 def test_throw_die_returns_valid_face(dice_type, expected_faces):
     result = throw_die(4, dice_type)
 
@@ -157,7 +164,7 @@ def test_throw_die_accepts_string_dice_type():
     assert result in [1, 3, 5, 7]
 
 
-@pytest.mark.parametrize( "dice_type, expected_faces", DICE_CASES)
+@pytest.mark.parametrize("dice_type, expected_faces", DICE_CASES)
 def test_throw_dice_returns_valid_faces(dice_type, expected_faces):
     rolls = throw_dice(20, 4, dice_type)
 
@@ -171,7 +178,7 @@ def test_throw_dice_accepts_string_dice_type():
     assert all(roll in [2, 3, 5, 7] for roll in rolls)
 
 
-@pytest.mark.parametrize( "dice_type, expected_faces", DICE_CASES)
+@pytest.mark.parametrize("dice_type, expected_faces", DICE_CASES)
 def test_throw_set_supports_dice_types(dice_type, expected_faces):
     result = throw_set(20, 4, dice_type)
 
@@ -201,5 +208,6 @@ def test_throw_set_integrates_statistical_analysis(monkeypatch):
     assert result["total"] == 18
     assert result["math_average"] == 3.6
     assert result["math_median"] == 4
+
 
 # endregion
