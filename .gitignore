@@ -23,3 +23,7 @@ venv/
 .coverage
 .coverage.*
 htmlcov/
+
+# Local development helpers
+run_ruff.py
+.devflow/
