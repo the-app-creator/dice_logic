@@ -243,7 +243,7 @@ Import the required functions from `dice_logic`:
 from dice_logic import (
     throw_die,
     throw_dice,
-    throw_set,
+    throw_dice_set,
     get_die_faces,
     DiceSet,
     DiceType,
@@ -492,7 +492,7 @@ Import the required functionality and initialize the FastAPI application:
 
 ```python
 from fastapi import FastAPI
-from dice_logic import throw_dice, throw_set
+from dice_logic import throw_dice, throw_dice_set
 
 app = FastAPI()
 ```
