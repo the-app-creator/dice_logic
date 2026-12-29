@@ -17,6 +17,7 @@ from dice_logic.validation import (
 
 # region <validate-type tests>
 
+
 def test_validate_dice_type_accepts_enum():
     validate_dice_type(DiceType.STANDARD)
 
@@ -42,10 +43,12 @@ def test_validate_dice_type_rejects_invalid_type(dice_type):
     with pytest.raises(TypeError):
         validate_dice_type(dice_type)
 
+
 # endregion
 
 
 # region <validate_quantity tests>
+
 
 def test_validate_quantity_accepts_minimum():
     validate_quantity(1)
@@ -73,10 +76,12 @@ def test_validate_quantity_error_message():
 
     assert str(exc_info.value) == DICE_QUANTITY_MESSAGE
 
+
 # endregion
 
 
 # region <validate_sides tests>
+
 
 def test_validate_sides_accepts_minimum():
     validate_sides(2)
@@ -104,10 +109,12 @@ def test_validate_sides_error_message():
 
     assert str(exc_info.value) == DICE_SIDES_MESSAGE
 
+
 # endregion
 
 
 # region <validate_roll_values tests>
+
 
 def test_validate_roll_values_accepts_empty_list():
     validate_roll_values([])
@@ -139,10 +146,12 @@ def test_validate_roll_values_rejects_non_list(rolls):
     with pytest.raises(TypeError):
         validate_roll_values(rolls)
 
+
 # endregion
 
 
 # region <validate_rolls tests>
+
 
 def test_validate_rolls_accepts_valid_rolls():
     validate_rolls(1, [2])
@@ -192,10 +201,12 @@ def test_validate_rolls_rejects_invalid_roll_values(rolls):
     with pytest.raises(TypeError):
         validate_rolls(2, rolls)
 
+
 # endregion
 
 
 # region <Public validation limits tests>
+
 
 def test_quantity_limits_contract():
     assert QUANTITY_LIMITS.minimum == 1
@@ -205,5 +216,6 @@ def test_quantity_limits_contract():
 def test_sides_limits_contract():
     assert SIDES_LIMITS.minimum == 2
     assert SIDES_LIMITS.maximum == 120
+
 
 # endregion
