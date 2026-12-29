@@ -1,5 +1,10 @@
 """Public API for dice_logic."""
 
+from .constants import (
+    QUANTITY_LIMITS,
+    SIDES_LIMITS,
+    ValueLimits,
+)
 from .core import (
     throw_dice,
     throw_die,
@@ -28,4 +33,7 @@ __all__ = [
     "DiceType",
     "validate_quantity",
     "validate_sides",
+    "ValueLimits",
+    "QUANTITY_LIMITS",
+    "SIDES_LIMITS",
 ]

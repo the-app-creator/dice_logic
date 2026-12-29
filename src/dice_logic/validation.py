@@ -3,10 +3,8 @@
 from .constants import (
     DICE_QUANTITY_MESSAGE,
     DICE_SIDES_MESSAGE,
-    MAX_DICE_QUANTITY,
-    MAX_DICE_SIDES,
-    MIN_DICE_QUANTITY,
-    MIN_DICE_SIDES,
+    QUANTITY_LIMITS,
+    SIDES_LIMITS,
 )
 from .types import DiceType
 
@@ -17,7 +15,7 @@ def validate_quantity(quantity: int) -> None:
     if type(quantity) is not int:
         raise TypeError("quantity must be an integer")
 
-    if not MIN_DICE_QUANTITY <= quantity <= MAX_DICE_QUANTITY:
+    if not QUANTITY_LIMITS.minimum <= quantity <= QUANTITY_LIMITS.maximum:
         raise ValueError(DICE_QUANTITY_MESSAGE)
 
 
@@ -27,7 +25,7 @@ def validate_sides(sides: int) -> None:
     if type(sides) is not int:
         raise TypeError("sides must be an integer")
 
-    if not MIN_DICE_SIDES <= sides <= MAX_DICE_SIDES:
+    if not SIDES_LIMITS.minimum <= sides <= SIDES_LIMITS.maximum:
         raise ValueError(DICE_SIDES_MESSAGE)
 
 
