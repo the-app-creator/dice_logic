@@ -23,11 +23,9 @@ def test_public_api_exports():
 
 def test_public_validation_limits_reference_constants():
     from dice_logic import QUANTITY_LIMITS, SIDES_LIMITS, ValueLimits
-    from dice_logic.constants import (
-        QUANTITY_LIMITS as INTERNAL_QUANTITY_LIMITS,
-        SIDES_LIMITS as INTERNAL_SIDES_LIMITS,
-        ValueLimits as INTERNAL_VALUE_LIMITS,
-    )
+    from dice_logic.constants import QUANTITY_LIMITS as INTERNAL_QUANTITY_LIMITS
+    from dice_logic.constants import SIDES_LIMITS as INTERNAL_SIDES_LIMITS
+    from dice_logic.constants import ValueLimits as INTERNAL_VALUE_LIMITS
 
     assert ValueLimits is INTERNAL_VALUE_LIMITS
     assert QUANTITY_LIMITS is INTERNAL_QUANTITY_LIMITS
