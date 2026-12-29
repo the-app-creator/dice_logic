@@ -2,6 +2,7 @@
 
 from random import choice
 
+from .definitions import DiceDefinition
 from .dice_statistics import build_dice_set
 from .face_generation import get_die_faces
 from .iteration import gen_dice
@@ -31,7 +32,7 @@ def throw_dice(
     return list(gen_dice(quantity, sides, dice_type))
 
 
-def throw_set(
+def throw_dice_set(
     quantity: int = 2,
     sides: int = 6,
     dice_type: DiceType | str = DiceType.STANDARD,
@@ -45,6 +46,37 @@ def throw_set(
         sides,
         rolls,
     )
+
+
+def throw_dice_groups(
+    dice_groups: list[DiceDefinition],
+) -> dict[str, list[int]]:
+    """Roll multiple heterogeneous dice groups."""
+
+    if not isinstance(dice_groups, list):
+        raise TypeError("dice_groups must be a list")
+
+    if not dice_groups:
+        raise ValueError("dice_groups must contain at least one group")
+
+    results = {}
+
+    for dice_group in dice_groups:
+        if not isinstance(dice_group, DiceDefinition):
+            raise TypeError("each dice group must be a DiceDefinition")
+
+        if dice_group.name in results:
+            raise ValueError(f"Duplicate dice group name: {dice_group.name}")
+
+        results[dice_group.name] = list(
+            gen_dice(
+                dice_group.quantity,
+                dice_group.sides,
+                dice_group.dice_type,
+            )
+        )
+
+    return results
 
 
 # endregion

@@ -7,9 +7,11 @@ from .constants import (
 )
 from .core import (
     throw_dice,
+    throw_dice_groups,
+    throw_dice_set,
     throw_die,
-    throw_set,
 )
+from .definitions import DiceDefinition
 from .dice_statistics import build_dice_set
 from .face_generation import get_die_faces
 from .iteration import gen_dice
@@ -25,10 +27,12 @@ from .validation import (
 __all__ = [
     "throw_die",
     "throw_dice",
-    "throw_set",
+    "throw_dice_groups",
+    "throw_dice_set",
     "gen_dice",
     "get_die_faces",
     "build_dice_set",
+    "DiceDefinition",
     "DiceSet",
     "DiceType",
     "validate_quantity",
