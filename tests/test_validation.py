@@ -129,6 +129,11 @@ def test_validate_roll_values_accepts_large_integers():
     validate_roll_values([1, 2, 720])
 
 
+def test_validate_roll_values_error_message():
+    with pytest.raises(TypeError, match="each roll must be an integer"):
+        validate_roll_values([1, True])
+
+
 @pytest.mark.parametrize(
     "roll",
     [1.5, "2", True, None],
@@ -161,6 +166,11 @@ def test_validate_rolls_accepts_custom_die_values():
     validate_rolls(3, [1, 24, 720])
 
 
+def test_validate_rolls_quantity_mismatch_error_message():
+    with pytest.raises(ValueError, match="quantity must match the number of rolls"):
+        validate_rolls(2, [1])
+
+
 @pytest.mark.parametrize(
     "rolls",
     [6.5, "6", True, None],
@@ -182,6 +192,11 @@ def test_validate_rolls_rejects_non_list(rolls):
 def test_validate_rolls_rejects_invalid_quantity(quantity, error):
     with pytest.raises(error):
         validate_rolls(quantity, [1])
+
+
+def test_validate_rolls_rejects_zero_quantity_with_empty_rolls():
+    with pytest.raises(ValueError):
+        validate_rolls(0, [])
 
 
 @pytest.mark.parametrize(

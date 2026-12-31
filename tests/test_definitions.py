@@ -22,6 +22,19 @@ def test_dice_definition_accepts_all_dice_types():
         assert definition.dice_type == dice_type
 
 
+def test_dice_definition_preserves_name():
+    definition = DiceDefinition("  attack  ", 1, 20)
+
+    assert definition.name == "  attack  "
+
+
+def test_dice_definition_equality():
+    first = DiceDefinition("attack", 2, 20)
+    second = DiceDefinition("attack", 2, 20)
+
+    assert first == second
+
+
 def test_dice_definition_rejects_non_string_name():
     with pytest.raises(TypeError, match="name must be a string"):
         DiceDefinition(123, 1, 6)
@@ -56,6 +69,18 @@ def test_dice_definition_is_immutable():
 
     with pytest.raises(AttributeError):
         definition.quantity = 2
+
+
+@pytest.mark.parametrize("quantity", [True, False])
+def test_dice_definition_rejects_boolean_quantity(quantity):
+    with pytest.raises(TypeError, match="quantity must be an integer"):
+        DiceDefinition("attack", quantity, 6)
+
+
+@pytest.mark.parametrize("sides", [True, False])
+def test_dice_definition_rejects_boolean_sides(sides):
+    with pytest.raises(TypeError, match="sides must be an integer"):
+        DiceDefinition("attack", 1, sides)
 
 
 # endregion

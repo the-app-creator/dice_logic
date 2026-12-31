@@ -123,6 +123,37 @@ def test_throw_dice_returns_valid_faces(dice_type, expected_faces):
     assert all(roll in expected_faces for roll in rolls)
 
 
+def test_throw_dice_returns_generator_results(monkeypatch):
+    expected = [2, 4, 6]
+
+    monkeypatch.setattr(
+        "dice_logic.core.gen_dice",
+        lambda quantity, sides, dice_type: iter(expected),
+    )
+
+    result = throw_dice(3, 6)
+
+    assert result == expected
+
+
+@pytest.mark.parametrize(
+    "dice_type",
+    ["unknown", "", "ODD"],
+)
+def test_throw_dice_rejects_invalid_dice_type(dice_type):
+    with pytest.raises(ValueError):
+        throw_dice(5, 6, dice_type)
+
+
+@pytest.mark.parametrize(
+    "dice_type",
+    [None, 123, True, 1.5],
+)
+def test_throw_dice_rejects_invalid_dice_type_argument(dice_type):
+    with pytest.raises(TypeError):
+        throw_dice(5, 6, dice_type)
+
+
 # endregion
 
 
@@ -175,6 +206,15 @@ def test_throw_dice_set_rejects_invalid_sides(sides):
 
 @pytest.mark.parametrize(
     "dice_type",
+    ["unknown", "", "ODD"],
+)
+def test_throw_dice_set_rejects_invalid_dice_type(dice_type):
+    with pytest.raises(ValueError):
+        throw_dice_set(5, 6, dice_type)
+
+
+@pytest.mark.parametrize(
+    "dice_type",
     [None, 123, True, 1.5],
 )
 def test_throw_dice_set_rejects_invalid_dice_type_argument(dice_type):
@@ -212,6 +252,21 @@ def test_throw_dice_set_integrates_statistical_analysis(monkeypatch):
     assert result["total"] == 18
     assert result["math_average"] == 3.6
     assert result["math_median"] == 4
+
+
+def test_throw_dice_set_supports_custom_dice_values(monkeypatch):
+    rolls = [2, 3, 5, 7, 11]
+
+    monkeypatch.setattr(
+        "dice_logic.core.throw_dice",
+        lambda quantity, sides, dice_type: rolls,
+    )
+
+    result = throw_dice_set(5, 6, DiceType.PRIME)
+
+    assert result["rolls"] == rolls
+    assert result["high"] == 11
+    assert result["total"] == 28
 
 
 @pytest.mark.parametrize("quantity", [1.5, "5", True, None])
@@ -267,6 +322,49 @@ def test_throw_dice_groups_supports_different_dice_types():
     assert all(roll in [1, 3, 5, 7] for roll in results["odd"])
 
 
+@pytest.mark.parametrize(
+    "dice_type, expected_faces",
+    DICE_CASES,
+)
+def test_throw_dice_groups_supports_all_dice_types(
+    dice_type,
+    expected_faces,
+):
+    dice_groups = [
+        DiceDefinition("test", 20, 4, dice_type),
+    ]
+
+    results = throw_dice_groups(dice_groups)
+
+    assert len(results["test"]) == 20
+    assert all(roll in expected_faces for roll in results["test"])
+
+
+def test_throw_dice_groups_preserves_group_order(monkeypatch):
+    def fake_gen_dice(quantity, sides, dice_type):
+        return iter([sides] * quantity)
+
+    monkeypatch.setattr(
+        "dice_logic.core.gen_dice",
+        fake_gen_dice,
+    )
+
+    dice_groups = [
+        DiceDefinition("attack", 2, 20),
+        DiceDefinition("damage", 3, 6),
+        DiceDefinition("bonus", 1, 12),
+    ]
+
+    results = throw_dice_groups(dice_groups)
+
+    assert list(results) == ["attack", "damage", "bonus"]
+    assert results == {
+        "attack": [20, 20],
+        "damage": [6, 6, 6],
+        "bonus": [12],
+    }
+
+
 def test_throw_dice_groups_rejects_empty_list():
     with pytest.raises(ValueError):
         throw_dice_groups([])
@@ -287,6 +385,34 @@ def test_throw_dice_groups_rejects_invalid_elements():
 
 
 def test_throw_dice_groups_rejects_duplicate_names():
+    dice_groups = [
+        DiceDefinition("attack", 1, 20),
+        DiceDefinition("attack", 2, 6),
+    ]
+
+    with pytest.raises(ValueError, match="Duplicate dice group name"):
+        throw_dice_groups(dice_groups)
+
+
+def test_throw_dice_groups_rejects_invalid_element_after_valid_group():
+    dice_groups = [
+        DiceDefinition("attack", 1, 20),
+        "invalid",
+    ]
+
+    with pytest.raises(TypeError):
+        throw_dice_groups(dice_groups)
+
+
+def test_throw_dice_groups_validates_before_rolling(monkeypatch):
+    def fail_if_called(*args):
+        pytest.fail("Dice should not be rolled")
+
+    monkeypatch.setattr(
+        "dice_logic.core.gen_dice",
+        fail_if_called,
+    )
+
     dice_groups = [
         DiceDefinition("attack", 1, 20),
         DiceDefinition("attack", 2, 6),
