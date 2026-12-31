@@ -4,6 +4,7 @@ import pytest
 from constants import DICE_CASES
 
 from dice_logic.iteration import gen_dice
+from dice_logic.types import DiceType
 
 # region <gen_dice tests>
 
@@ -38,6 +39,43 @@ def test_gen_dice_returns_iterator():
 
     assert iter(result) is result
     assert isinstance(result, Iterator)
+
+
+def test_gen_dice_generates_faces_only_once(monkeypatch):
+    calls = []
+
+    def fake_get_die_faces(sides, dice_type):
+        calls.append((sides, dice_type))
+        return [1, 2, 3, 4, 5, 6]
+
+    monkeypatch.setattr(
+        "dice_logic.iteration.get_die_faces",
+        fake_get_die_faces,
+    )
+
+    rolls = list(gen_dice(5, 6))
+
+    assert len(rolls) == 5
+    assert len(calls) == 1
+    assert calls == [(6, DiceType.STANDARD)]
+
+
+def test_gen_dice_calls_choice_once_per_die(monkeypatch):
+    calls = []
+
+    def fake_choice(faces):
+        calls.append(faces)
+        return faces[0]
+
+    monkeypatch.setattr(
+        "dice_logic.iteration.choice",
+        fake_choice,
+    )
+
+    rolls = list(gen_dice(5, 6))
+
+    assert rolls == [1, 1, 1, 1, 1]
+    assert len(calls) == 5
 
 
 def test_gen_dice_rejects_invalid_sides():

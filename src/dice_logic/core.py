@@ -59,24 +59,27 @@ def throw_dice_groups(
     if not dice_groups:
         raise ValueError("dice_groups must contain at least one group")
 
-    results = {}
+    names = set()
 
     for dice_group in dice_groups:
         if not isinstance(dice_group, DiceDefinition):
             raise TypeError("each dice group must be a DiceDefinition")
 
-        if dice_group.name in results:
+        if dice_group.name in names:
             raise ValueError(f"Duplicate dice group name: {dice_group.name}")
 
-        results[dice_group.name] = list(
+        names.add(dice_group.name)
+
+    return {
+        dice_group.name: list(
             gen_dice(
                 dice_group.quantity,
                 dice_group.sides,
                 dice_group.dice_type,
             )
         )
-
-    return results
+        for dice_group in dice_groups
+    }
 
 
 # endregion
